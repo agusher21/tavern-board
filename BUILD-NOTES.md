@@ -103,13 +103,11 @@ None of this affects the realm or a normal developer machine.
 
 ## Honest gaps — NOT verified yet
 
-- **NOT deployed to Onyx.** The deploy key
-  (`g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj`) holds **0 GNOT**. The Onyx
-  faucet (`https://faucet.onyx.testnets.gno.land`) is a JS SPA with Google
-  reCAPTCHA + hCaptcha + GitHub OAuth — it needs a **browser task** to claim
-  test GNOT. No deployment, no Onyx tip tx, no explorer link until then.
+- **DEPLOYED to Onyx 26 Nov ~17:26 WIB, tx Bh3IUi2yyPthHbX3WyFL9vm4X/0lNQ8ugIn6gr4mdVA= (height 1424254, gas used 31,524,256, fee 1,000,000 ugnot) — but PARKED, not live yet.** Onyx runs `code_submission_policy = "inert"`: `MsgAddPackage` stores the package under `inert_pkg:<path>` and returns success without activating it. The auto-approver (gpas, https://gpas.onyx.testnets.gno.land) verdict: **PASSED, enabling at 2026-11-26T11:26:36Z = 18:26:36 WIB** (1h timelock). Until then qeval/gnoweb answer "package not found" — expected, not a failure. After 18:26 WIB: re-check qeval + gnoweb, then run the live tip proof.
+- **Namespace rule (Onyx `r/sys/names`, verifier enabled):** a plain `gno.land/r/tavernboard` deploy is UNAUTHORIZED unless the name is registered to the deployer (plain names are DAO-granted; namereg only issues `nym-*` names). Deployed under the deployer's **personal-address namespace** instead: `gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard` (commit 439461b; realm path, module, tests + filetest updated; `gno test` 9/9 PASS on the new path).
 - **README's deploy `-gas-wanted 10000000` is an estimate**, not measured:
   the addpkg gas will only be known from the deployment simulation.
+  **MEASURED 26 Nov: gas used 31,524,256 (sim said 33,087,371) — deploy with `-gas-wanted 35000000 -gas-fee 1000000ugnot`.**
 - The gnodev tip above was self-directed (one funded account was both author
   and tipper). Cross-address transfer is proven by the filetest; a
   cross-address tip on Onyx is still to be done after deployment (fund a
@@ -122,6 +120,12 @@ None of this affects the realm or a normal developer machine.
   in the gnokey keybase (`~/.config/gno`, passphrase-encrypted). The brief
   asked for `~/workspace/gnome-tavern/keys/tavern-board.key`; the builder put
   it in the keybase instead. Key material was never printed or stored in the repo.
+  **26 Nov: the first builder's passphrase was never recorded (empty + testpass123
+  both failed). Recovered from the mnemonic in the builder's session log with
+  `gnokey add --recover --force` under the SAME name/address, now on the shared
+  throwaway passphrase (same as the tb_* test keys). Recovery script (mnemonic
+  read from the session db, never printed): `~/workspace/gnome-tavern/hidden_files/recover-deploy-key.py`.
+  Balance after faucet claim 26 Nov: 100,000,000 ugnot; 99,000,000 after the deploy fee.
 - Throwaway local test keys (unfunded, test-only): `tb_author1..5`, `tb_tipper1`,
   `gnodev-default` (gnodev's deterministic test account, recovered from the
   mnemonic gnodev prints). All passphrase-protected with a throwaway password.

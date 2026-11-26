@@ -60,8 +60,11 @@ Verified on gnodev: CreatePost (height 3), CreateReply (height 5), TipPost 1000u
 ### Testnet (Onyx)
 
 - **Chain ID**: `onyx-1`
-- **Realm**: `gno.land/r/tavernboard`
-- **Gnoweb**: https://onyx.testnets.gno.land/r/tavernboard
+- **Realm**: `gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard`
+- **Gnoweb**: https://onyx.testnets.gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard
+- **Deploy tx**: `Bh3IUi2yyPthHbX3WyFL9vm4X/0lNQ8ugIn6gr4mdVA=` (height 1424254, 26 Nov 2026; gas used 31,524,256)
+- **Status**: deployed + parked under Onyx's `inert` code-submission policy; auto-approver (gpas) PASSED it, enabling at 2026-11-26T11:26:36Z (18:26:36 WIB). Check enablement at https://gpas.onyx.testnets.gno.land/?path=gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard
+- **Namespace**: plain `gno.land/r/tavernboard` is unauthorized on Onyx (needs a registered name); this deploys under the deployer's personal-address namespace, the standard testnet path.
 - **Explorer**: https://onyx.testnets.gno.land
 
 ### Deploy Steps
@@ -72,23 +75,30 @@ Verified on gnodev: CreatePost (height 3), CreateReply (height 5), TipPost 1000u
    ```
 
 2. Fund the key with test GNOT from the faucet:
+
    ```bash
-   # Visit https://faucet.onyx.testnets.gno.land and request funds for your address
-   # (web flow with captcha)
+   # Visit https://faucet.gno.land, pick Onyx testnet, paste your g1... address
+   # (web flow with captcha; the old faucet.onyx.testnets.gno.land URL 405s)
    ```
 
-3. Deploy the realm:
+3. Deploy the realm (note the personal-address namespace — plain
+   `gno.land/r/tavernboard` is unauthorized on Onyx without a registered name):
+
    ```bash
    gnokey maketx addpkg \
-     -pkgpath gno.land/r/tavernboard \
+     -pkgpath gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard \
      -pkgdir . \
-     -gas-fee 2000ugnot \
-     -gas-wanted 10000000 \
+     -gas-fee 1000000ugnot \
+     -gas-wanted 35000000 \
      -chainid onyx-1 \
      -remote https://rpc.onyx.testnets.gno.land:443 \
      tavern-board-testnet
    ```
-   Raise `-gas-wanted` if the simulation reports out of gas.
+   Measured gas used: 31,524,256 (sim said 33,087,371). Onyx runs the
+   `inert` code-submission policy: the tx succeeds but the package is parked
+   until the auto-approver enables it (~1h; check status at
+   https://gpas.onyx.testnets.gno.land/?path=<exact pkgpath>). Until then
+   qeval/gnoweb answer "package not found" — expected, not a failure.
 
 ## Project Structure
 
