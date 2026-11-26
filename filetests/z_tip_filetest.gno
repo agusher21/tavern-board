@@ -1,4 +1,4 @@
-// PKGPATH: gno.land/r/tavernboard/filetests/z_tip_filetest
+// PKGPATH: gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard/filetests/z_tip_filetest
 
 package z_tip_filetest
 
@@ -18,7 +18,7 @@ import (
 	"strconv"
 	"testing"
 
-	"gno.land/r/tavernboard"
+	"gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard"
 )
 
 // Throwaway test-only addresses (local gnokey keys tb_author2..5, tb_tipper1).
@@ -48,7 +48,7 @@ func checkErr(err error, msg string) {
 // tavernAddr is this realm's package address: the RealmSend banker spends
 // from the realm's own balance, so the test funds it directly (IssueCoins),
 // simulating the send envelope landing at the realm in a real MsgCall.
-var tavernAddr = chain.PackageAddress("gno.land/r/tavernboard")
+var tavernAddr = chain.PackageAddress("gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard")
 
 // fund credits `amount` ugnot to the realm and sets the send envelope for
 // a tip call (machine-global, safe in a helper). The caller realm itself

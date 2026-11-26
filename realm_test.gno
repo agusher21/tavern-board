@@ -22,7 +22,7 @@ import (
 
 // pkgAddr is the test caller: the package address of this realm.
 // (In _test.gno, cross(cur) makes Previous() the test package realm.)
-var pkgAddr = chain.PackageAddress("gno.land/r/tavernboard")
+var pkgAddr = chain.PackageAddress("gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard")
 
 func TestCreatePost(cur realm, t *testing.T) {
 	id, err := CreatePost(cross(cur), "Hello Tavern", "First post body")

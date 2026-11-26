@@ -30,7 +30,7 @@ import (
 )
 
 // Realm path (gnoweb absolute link base).
-const gRealmPath = "/r/tavernboard"
+const gRealmPath = "/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard"
 
 // Post represents a board post.
 type Post struct {
