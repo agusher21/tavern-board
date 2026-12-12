@@ -103,16 +103,18 @@ None of this affects the realm or a normal developer machine.
 
 ## Honest gaps — NOT verified yet
 
-- **DEPLOYED to Onyx 26 Nov ~17:26 WIB, tx Bh3IUi2yyPthHbX3WyFL9vm4X/0lNQ8ugIn6gr4mdVA= (height 1424254, gas used 31,524,256, fee 1,000,000 ugnot) — but PARKED, not live yet.** Onyx runs `code_submission_policy = "inert"`: `MsgAddPackage` stores the package under `inert_pkg:<path>` and returns success without activating it. The auto-approver (gpas, https://gpas.onyx.testnets.gno.land) verdict: **PASSED, enabling at 2026-11-26T11:26:36Z = 18:26:36 WIB** (1h timelock). Until then qeval/gnoweb answer "package not found" — expected, not a failure. After 18:26 WIB: re-check qeval + gnoweb, then run the live tip proof.
+- **LIVE on Onyx 26 Nov ~18:37 WIB — gpas enablement confirmed, tip proof DONE.** Realm enabled at the scheduled 18:26:36 WIB; qeval `Render("")` returns the board and the public page renders it. Live URL: https://onyx.testnets.gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard
+  - Fund tb_author1 (1,000,000 ugnot from deploy key): tx `epe2ydKBCd75ropqww/JGHunhtIWJhDv9QZdkuI7FTU=` (height 1425444, gas used 1,238,000). NOTE: the planned `-gas-wanted 500000` FAILED "out of gas" in simulation (gas used 1,238,010) — a plain send on Onyx costs ~1.24M gas; use `-gas-wanted 1500000` for sends.
+  - CreatePost "Hello from Onyx" by tb_author1 (post ID 1): tx `SPhEJpWyXSSZdkEAxUAR82CvaKqXcUNVs2Qszl6KQ30=` (height 1425447, gas used 2,995,789).
+  - TipPost 1, 100,000 ugnot from deploy key: tx `hpY28oMTsHzjCB8x8GJ1RdnFBHNSO21s7JIzse++fYs=` (height 1425449, gas used 4,040,661); events show 100,000 ugnot realm → tb_author1.
+  - Verified: qeval Render shows "Hello from Onyx | By g1zyx2xrkl0r8y2yj83x3cxukg9pcz9ah4t59duc | Tips: 100000 ugnot | Replies: 0"; the public gnoweb page shows the same. Cross-address tip on Onyx PROVEN (was the last honest gap).
+  - Explorer link: NOT verified — gnoweb has no `/tx/` route (400 "Invalid path"); explorer.utsa.tech covers mainnet, not Onyx. Tx hashes above are verifiable via `gnokey query` / the Onyx RPC through the local gnomitm proxy.
 - **Namespace rule (Onyx `r/sys/names`, verifier enabled):** a plain `gno.land/r/tavernboard` deploy is UNAUTHORIZED unless the name is registered to the deployer (plain names are DAO-granted; namereg only issues `nym-*` names). Deployed under the deployer's **personal-address namespace** instead: `gno.land/r/g15kxyhlw2zgz2l2sg8526j0nw5j77mkumyuztwj/tavernboard` (commit 439461b; realm path, module, tests + filetest updated; `gno test` 9/9 PASS on the new path).
 - **README's deploy `-gas-wanted 10000000` is an estimate**, not measured:
   the addpkg gas will only be known from the deployment simulation.
   **MEASURED 26 Nov: gas used 31,524,256 (sim said 33,087,371) — deploy with `-gas-wanted 35000000 -gas-fee 1000000ugnot`.**
 - The gnodev tip above was self-directed (one funded account was both author
-  and tipper). Cross-address transfer is proven by the filetest; a
-  cross-address tip on Onyx is still to be done after deployment (fund a
-  second key from the deploy key, have it author a post, tip it from the
-  deploy key).
+  and tipper). Cross-address transfer is proven by the filetest; **cross-address tip on Onyx PROVEN 26 Nov ~18:37 WIB** (see "LIVE on Onyx" above — deploy key tipped tb_author1's post 100,000 ugnot, verified in Render + public gnoweb).
 
 ## Keys (test-only, never in the repo)
 
